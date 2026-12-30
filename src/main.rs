@@ -7,7 +7,7 @@ fn main() {
     App::new()
         .insert_resource(ClearColor(Color::WHITE))
         .add_plugins(DefaultPlugins.set(AssetPlugin {
-            file_path: "src/assets".into(),
+            file_path: "assets".into(),
             ..default()
         }))
         .add_systems(Startup, setup_camera)

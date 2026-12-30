@@ -182,3 +182,19 @@ impl Plugin for PlayerPlugin {
             .add_systems(Update, (move_player, animate_player));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_row_zero_based() {
+        assert_eq!(row_zero_based(Facing::Up), 8);
+        assert_eq!(row_zero_based(Facing::Left), 9);
+        assert_eq!(row_zero_based(Facing::Down), 10);
+        assert_eq!(row_zero_based(Facing::Right), 11);
+    }
+
+    #[test]
+    fn test_row_start_index() {}
+}
