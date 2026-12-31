@@ -9,14 +9,14 @@ After chapter 13 the project contains, each as its own module and plugin:
 | System | From chapter | What a new scene gets from it |
 |---|---|---|
 | Animation descriptions | 3, 4 | A new character is a sprite sheet and a few values. |
-| Rooms from text | 5, 9, 12 | A new place is a map file and a list of exits. |
+| Rooms drawn in Tiled | 5, 5b, 9, 12b | A new place is a map drawn in the editor, exits and furniture included. |
 | Grid movement and collision | 6 | Anyone can walk anywhere walkable. |
 | Dialogue | 7, 12 | A conversation is a data file. |
 | Cutscene runner | 8, 10, 11, 12 | A scripted moment is a list of steps in a file. |
 | Story flags | 9 | Things happen once, and the world remembers. |
 | Interaction | 10 | Anything can react to the action key. |
 | Party and followers | 11 | Companions come along. |
-| Validation test | 12 | A broken data file fails `cargo test`. |
+| Validation tests | 12, 12b | A broken script or map fails `cargo test`. |
 | Release folder | 13 | It runs away from your machine. |
 
 ## The loop for every new scene
@@ -32,7 +32,7 @@ After chapter 13 the project contains, each as its own module and plugin:
    | *(your next beat)* | | | |
 
 4. **Build what is missing**, pure logic first, with tests, exactly as in chapters 5 to 11. A new kind of step is a new enum variant, and the compiler will list every place that has to learn about it.
-5. **Write the data files.** Run the validation test.
+5. **Draw the rooms and write the data files.** Run the validation tests.
 6. **Play it in a release build.**
 
 When a beat needs something that does not fit the existing systems at all, that is an architectural decision. Write the ADR first.
@@ -41,7 +41,7 @@ When a beat needs something that does not fit the existing systems at all, that 
 
 The story is not written yet, so this is guesswork. Each item names where to start.
 
-- **Places bigger than the window.** The camera clamp from exercise 9.8. Large maps are where the chunked tilemap from 5.7, or a map editor, starts to be worth it.
+- **Places bigger than the window.** The camera clamp from exercise 9.8. Tiled is comfortable with large maps. One sprite per tile may not be, and that is when the chunked tilemap from 5.7 is worth another look.
 - **Music.** `examples/audio/soundtrack.rs` switches tracks as game state changes.
 - **A title screen.** `examples/showcase/game_menu.rs`.
 - **Juni joining.** A second follower. The history queue from chapter 11 was shaped for this.

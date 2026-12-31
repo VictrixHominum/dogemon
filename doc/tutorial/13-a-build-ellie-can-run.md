@@ -150,6 +150,8 @@ Then write one integration test in the style of Bevy's `tests/how_to_test_apps.r
 
 No window, no renderer, no input and no asset loading. Systems that need those resources will not run without them. The header comment of `how_to_test_apps.rs` explains how to add or fake the pieces you need. If a plugin of yours cannot be tested without a window, that tells you which of its systems are logic and which are presentation.
 
+One trap: an image never finishes loading in such an app, because the renderer is what registers the PNG loader. A test that waits for a room and its tileset image will wait for ever.
+
 </details>
 
 ### 13.6 The folder

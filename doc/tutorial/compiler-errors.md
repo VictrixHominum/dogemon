@@ -55,6 +55,7 @@ RustRover offers quick-fixes for many of these. While you are learning, read the
 | `E0038` | the trait … is not dyn compatible | The trait has something, such as a method returning `Self`, that prevents `dyn Trait`. | Use an enum or generics, or change the method. | 11 |
 | `E0015` | cannot call non-const … in constants | A `const` needs a value computable at compile time. `String::from` is not. | Use `&'static str` for constant text. | |
 | `E0061` | this function takes N arguments but M were supplied | As it says. | | |
+| no code | literal out of range for `i32` | An integer literal with no suffix defaults to `i32`, and this one does not fit. It is the `overflowing_literals` lint, which is an error by default. | Give the literal a type: `0x8000_0000_u32`. | 12b |
 | `E0063` | missing field … in initializer | A struct literal left a field out. | Supply it, or end the literal with `..Default::default()`. | |
 
 ### The faces of `E0277`

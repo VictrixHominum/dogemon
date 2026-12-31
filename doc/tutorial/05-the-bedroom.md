@@ -210,7 +210,7 @@ One sprite per tile is fine for rooms this size. Bevy also has a built-in chunke
 
 ## Decisions
 
-- **Map format.** Hand-written text is the cheapest thing that works. The alternative is a map editor such as Tiled or LDtk with a third-party loader crate. Before depending on one, check that it supports Bevy 0.20: community crates often trail new engine releases.
+- **Map format.** Hand-written text is the cheapest thing that works, and writing its parser is the practice this chapter is for. The next chapter, 5b, replaces the text with maps drawn in an editor.
 - **Tile size and pixel scale.** Everything visual depends on these two numbers.
 
 ## Check yourself
@@ -242,4 +242,4 @@ Both return `Result<_, SignalError>`. `?` needs the enclosing function to return
 
 Suggested commits: `feat(map): parse rooms from text`, `feat(map): render the bedroom`.
 
-Next: [6. Walking in a world with walls](06-walking.md)
+Next: [5b. Drawing rooms in a map editor](05b-tiled-map-editor.md)

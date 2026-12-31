@@ -113,7 +113,7 @@ fn main() {
 
 ### 9.2 A second room
 
-Give rooms identity and write the downstairs room as a second text map. The outline only requires that it has the bottom of the staircase and a front door, and that it is empty of people.
+Give rooms identity and make the downstairs room as a second map, drawn in Tiled if you have done chapter 5b. The outline only requires that it has the bottom of the staircase and a front door, and that it is empty of people.
 
 **Done when:** a test parses both maps, and a debug key can switch which one is drawn at startup.
 

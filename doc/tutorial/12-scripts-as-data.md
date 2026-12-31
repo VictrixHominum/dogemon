@@ -1,6 +1,6 @@
 # 12. Scripts as data
 
-**Story beat:** nothing new on screen. The words, scripts and rooms of Scene 1 move out of the source code into files you can edit while the game is running. Every later scene gets cheaper to write.
+**Story beat:** nothing new on screen. The words and scripts of Scene 1 move out of the source code into files you can edit while the game is running. Rooms follow in 12b. Every later scene gets cheaper to write.
 **Rust:** dependencies and Cargo features, `serde`, traits with associated types, `From` and how `?` converts errors, a first glimpse of `async`.
 **Bevy:** custom assets and loaders, hot reloading, waiting for assets to arrive.
 **Read first:** the Book 9.2 (the part about `?`), 20.2 on associated types, and skim 17.1. Then `examples/asset/custom_asset.rs`, `examples/asset/hot_asset_reloading.rs` and `examples/showcase/loading_screen.rs`.
@@ -149,7 +149,7 @@ An associated type is a type that each implementor of a trait chooses once. You 
 
 ## Design notes
 
-- **Move the most-edited thing first.** That is dialogue. Then cutscene scripts. Room maps are already text and can follow, or stay as `include_str!`.
+- **Move the most-edited thing first.** That is dialogue. Then cutscene scripts. Room maps get a chapter of their own, 12b.
 - **Data cannot contain an `Entity`.** IDs only exist at runtime. The character names from chapter 10 and plain cell coordinates are what make scripts writable in a file.
 - **Keep the parser pure.** `&str` in, `Result` of your type out, exactly like the map parser in chapter 5. The asset loader is then a few lines that read bytes and call it, and every test you write runs without Bevy.
 - **Loading is not instant.** `asset_server.load` returns a handle at once. The data arrives some frames later, and until then `Assets::get` returns `None`. The opening cutscene must not start before its script exists. `examples/showcase/loading_screen.rs` shows one way to wait.
@@ -208,9 +208,9 @@ Write a test that finds every script and conversation file under `assets/`, runs
 
 This test is worth more than it looks. It is what stands between a late-night dialogue edit and a broken scene on the day.
 
-### 12.9 Stretch: rooms as assets
+### 12.9 Rooms are next
 
-Move the room maps into `assets/` with a loader that calls your chapter 5 parser. This is the point where the `HashMap` from room to definition, set aside in chapter 9, becomes the right structure.
+Nothing to do here. Chapter 12b loads rooms from the files Tiled saves. Note now that it is also the point where the `HashMap` from room to definition, set aside in chapter 9, becomes the right structure.
 
 ## Decisions
 
@@ -246,4 +246,4 @@ It does not compile: there is no way to read a function out of a text file. This
 
 Suggested commits: `docs(adr): serde and ron`, `feat(assets): load dialogue from RON`, `feat(assets): load cutscenes from RON`, `test(assets): validate all data files`.
 
-Next: [13. A build Ellie can run](13-a-build-ellie-can-run.md)
+Next: [12b. Rooms straight from the editor](12b-tiled-maps-as-assets.md)

@@ -13,6 +13,7 @@ Checked on your machine when this was written:
 | `clippy`, `rustfmt`, `rust-analyzer` | installed |
 | Offline Rust docs (`rust-docs` component) | installed |
 | Bevy 0.20.1 source and examples | in your cargo registry |
+| Tiled map editor | not installed; chapter 5b installs it |
 
 `cargo check` on the project passes with exactly one warning. You deal with it in chapter 1.
 
